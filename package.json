@@ -1,0 +1,5 @@
+{
+  "name": "retail-radar",
+  "private": true,
+  "workspaces": ["pipeline", "app"]
+}
