@@ -26,6 +26,19 @@ function toSlug(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
+function titleWords(title) {
+  return new Set(
+    title.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3)
+  )
+}
+
+function isSameStory(a, b) {
+  const wa = titleWords(a), wb = titleWords(b)
+  const shared = [...wa].filter(w => wb.has(w)).length
+  const union = new Set([...wa, ...wb]).size
+  return union > 0 && shared / union >= 0.6
+}
+
 async function run() {
   log('=== RetailRadar daily run started ===')
 
@@ -39,18 +52,26 @@ async function run() {
   }
   log(`  Total fetched: ${allRaw.length}`)
 
-  // Stage 2: Deduplicate (within-batch + against Supabase)
+  // Stage 2: Deduplicate (URL within-batch + Supabase + title similarity)
   log('Stage 2: Deduplicating...')
   const seenUrls = new Set()
-  const newArticles = []
+  const uniqueUrls = []
   for (const article of allRaw) {
     if (seenUrls.has(article.url)) continue
     seenUrls.add(article.url)
     if (!(await articleExists(article.url))) {
+      uniqueUrls.push(article)
+    }
+  }
+
+  // Title similarity dedup — same story from multiple sources, keep first
+  const newArticles = []
+  for (const article of uniqueUrls) {
+    if (!newArticles.some(a => isSameStory(a.title, article.title))) {
       newArticles.push(article)
     }
   }
-  log(`  New: ${newArticles.length}, Duplicates removed: ${allRaw.length - newArticles.length}`)
+  log(`  New: ${newArticles.length}, Duplicates removed: ${allRaw.length - newArticles.length} (URL: ${allRaw.length - uniqueUrls.length}, title: ${uniqueUrls.length - newArticles.length})`)
 
   // Stage 3: Analyze
   log('Stage 3: Analyzing with Groq...')

@@ -1,88 +1,100 @@
 {
   "categories": {
     "ecommerce": [
-      "Amazon retail news ecommerce",
-      "Shopify DTC brand news",
-      "online marketplace trends",
-      { "q": "ecommerce funding acquisition", "domains": ["techcrunch.com", "retaildive.com"] },
-      "direct to consumer brand launch"
+      "Amazon US ecommerce marketplace news 2026",
+      "Alibaba JD.com Pinduoduo China ecommerce news",
+      "Rakuten Japan online shopping ecommerce news",
+      "Coupang South Korea ecommerce marketplace news",
+      "Flipkart Meesho India ecommerce marketplace news",
+      "TikTok Shop social commerce US India Korea"
     ],
     "brickmortar": [
-      "Walmart Target Costco retail news",
-      "brick and mortar store openings closures 2025",
-      "retail real estate expansion",
-      { "q": "department store news", "domains": ["retaildive.com", "wsj.com"] },
-      "physical retail foot traffic"
+      "Walmart Target Costco US brick and mortar retail news",
+      "Aeon Seven-Eleven Lawson Japan physical retail news",
+      "Lotte Emart South Korea retail store news",
+      "Wumart RT-Mart China physical retail store news",
+      "Reliance Retail DMart India brick and mortar store news",
+      "US department store openings closures 2026"
     ],
     "fmcg": [
-      "CPG consumer packaged goods news",
-      "Procter Gamble Unilever Nestle update",
-      "FMCG brand launch innovation",
-      { "q": "consumer goods earnings revenue", "domains": ["foodnavigator.com", "consumergoods.com"] },
-      "private label grocery brand"
+      "Procter Gamble Unilever US consumer goods news 2026",
+      "Nestle Coca-Cola PepsiCo India FMCG market news",
+      "Kao Lion Meiji Japan consumer goods brand news",
+      "Amorepacific LG Household South Korea FMCG news",
+      "China FMCG consumer packaged goods brand launch news",
+      "private label grocery brand US India CPG innovation"
     ],
     "fashion": [
-      "fashion retail brand news",
-      "luxury fashion acquisition funding",
-      "fast fashion Zara H&M Shein news",
-      { "q": "apparel footwear brand earnings", "domains": ["businessoffashion.com", "retaildive.com"] },
-      "streetwear brand launch collab"
+      "Nike Lululemon Gap US fashion apparel retail news",
+      "Uniqlo Fast Retailing Japan fashion brand news 2026",
+      "Samsung Fashion Kolon LF South Korea apparel news",
+      "Shein Anta Li-Ning China fashion brand news",
+      "Myntra Nykaa Fashion India apparel market news",
+      "luxury fashion brand acquisition US Asia 2026"
     ],
     "grocery": [
-      "grocery retail supermarket news",
-      "food delivery grocery ecommerce",
-      "Kroger Albertsons Aldi Lidl news",
-      { "q": "grocery private label inflation", "domains": ["supermarketnews.com", "progressivegrocer.com"] },
-      "meal kit subscription grocery trend"
+      "Kroger Albertsons Whole Foods US grocery retail news",
+      "Aeon Ito-Yokado Japan supermarket grocery news",
+      "Emart Homeplus South Korea supermarket news",
+      "Hema Freshippo China grocery delivery news",
+      "BigBasket Blinkit Swiggy Instamart India grocery news",
+      "quick commerce grocery delivery US India expansion"
     ],
     "electronics": [
-      "consumer electronics retail news",
-      "Best Buy electronics market trend",
-      "smart home devices launch",
-      { "q": "consumer tech gadget sales", "domains": ["theverge.com", "cnet.com"] },
-      "Apple Samsung electronics earnings retail"
+      "Best Buy Apple Samsung US consumer electronics news",
+      "Sony Panasonic Sharp Japan electronics retail news",
+      "Samsung LG SK Hynix South Korea electronics news",
+      "Xiaomi Huawei Oppo China consumer electronics news",
+      "Reliance Digital Croma India electronics retail news",
+      "consumer tech gadget launch US Asia 2026"
     ],
     "ma": [
-      "retail brand acquisition merger 2025",
-      "consumer goods company buyout",
-      "private equity retail deal",
-      { "q": "retail M&A deal announcement", "domains": ["retaildive.com", "wsj.com", "reuters.com"] },
-      "brand acquisition DTC ecommerce deal"
+      "US retail brand acquisition merger deal 2026",
+      "China tech retail company buyout acquisition news",
+      "Japan South Korea retail merger acquisition deal",
+      "India startup ecommerce acquisition funding deal",
+      "private equity retail brand deal US Asia 2026",
+      "cross-border retail brand acquisition US India China"
     ],
     "financial": [
-      "retail company earnings revenue 2025",
-      "consumer brand IPO funding round",
-      "retail stock earnings report",
-      { "q": "retail financial results quarterly", "domains": ["wsj.com", "cnbc.com", "bloomberg.com"] },
-      "consumer goods company valuation funding"
+      "US retail company earnings revenue quarterly results 2026",
+      "India retail startup IPO funding round valuation",
+      "Japan retail company earnings stock performance news",
+      "South Korea retail conglomerate financial results",
+      "China ecommerce platform revenue earnings news",
+      "retail consumer brand valuation funding US Asia"
     ],
     "consumer_trends": [
-      "consumer spending behavior trend 2025",
-      "Gen Z millennial shopping habits",
-      "sustainability conscious consumer",
-      { "q": "retail consumer trend report", "domains": ["mckinsey.com", "hbr.org", "forrester.com"] },
-      "social commerce TikTok shop trend"
+      "US Gen Z millennial consumer spending behavior 2026",
+      "India middle class consumer spending trend retail",
+      "Japan aging population consumer trend retail",
+      "South Korea K-beauty wellness consumer trend",
+      "China Gen Z luxury premium consumer spending trend",
+      "sustainability conscious consumer retail US India"
     ],
     "supply_chain": [
-      "retail supply chain disruption news",
-      "logistics last mile delivery innovation",
-      "inventory management retail",
-      { "q": "supply chain tariff sourcing news", "domains": ["supplychaindive.com", "wsj.com"] },
-      "nearshoring reshoring manufacturing retail"
+      "US retail supply chain tariff sourcing disruption 2026",
+      "China manufacturing supply chain reshoring news",
+      "India supply chain logistics manufacturing growth",
+      "Japan South Korea supply chain semiconductor electronics",
+      "last mile delivery logistics US India innovation",
+      "nearshoring retail supply chain US India Vietnam"
     ],
     "regulatory": [
-      "retail regulation FTC news 2025",
-      "consumer protection law ecommerce",
-      "tariff import retail impact",
-      { "q": "retail regulatory compliance news", "domains": ["wsj.com", "reuters.com", "politico.com"] },
-      "packaging sustainability regulation retail"
+      "US FTC retail ecommerce regulation antitrust 2026",
+      "India ecommerce FDI regulation policy news",
+      "China retail platform regulation antitrust news",
+      "Japan South Korea retail consumer protection law",
+      "tariff import duty retail US China India news",
+      "data privacy ecommerce regulation US Asia 2026"
     ],
     "reports": [
-      "Circana NielsenIQ retail market report",
-      "McKinsey retail consumer report 2025",
-      "Euromonitor retail industry analysis",
-      { "q": "retail market research report", "domains": ["mckinsey.com", "deloitte.com", "pwc.com"] },
-      "emarketer retail ecommerce forecast"
+      "US retail market research report forecast 2026",
+      "India retail market growth report McKinsey Bain",
+      "China consumer market report ecommerce forecast",
+      "Japan South Korea retail industry analysis report",
+      "Asia Pacific retail ecommerce market research report",
+      "global retail consumer trend report Euromonitor Deloitte"
     ]
   }
 }
