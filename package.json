@@ -2,6 +2,9 @@
   "name": "retail-radar",
   "private": true,
   "workspaces": ["pipeline", "app"],
+  "scripts": {
+    "build": "npm run build --workspace=app"
+  },
   "dependencies": {
     "react": "19.2.7",
     "react-dom": "19.2.7"
