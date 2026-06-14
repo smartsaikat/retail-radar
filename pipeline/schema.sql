@@ -49,20 +49,12 @@ create table if not exists company_profiles (
 );
 
 -- indexes
-create index if not exists on articles(signal_category);
-create index if not exists on articles(created_at desc);
-create index if not exists on articles(published_at desc);
-create index if not exists on article_entities(entity_id);
-create index if not exists on article_entities(article_id);
-
--- composite index for home page feed query (signal_category + recency)
-create index if not exists on articles(signal_category, published_at desc);
-
--- entity name lookup (allows duplicates, so no unique constraint)
-create index if not exists on entities(name);
-
--- freshness check index for market_maps
-create index if not exists on market_maps(generated_at desc);
-
--- weekly refresh query index for company_profiles
-create index if not exists on company_profiles(last_updated);
+create index if not exists idx_articles_signal_category on articles(signal_category);
+create index if not exists idx_articles_created_at on articles(created_at desc);
+create index if not exists idx_articles_published_at on articles(published_at desc);
+create index if not exists idx_article_entities_entity_id on article_entities(entity_id);
+create index if not exists idx_article_entities_article_id on article_entities(article_id);
+create index if not exists idx_articles_category_published on articles(signal_category, published_at desc);
+create index if not exists idx_entities_name on entities(name);
+create index if not exists idx_market_maps_generated_at on market_maps(generated_at desc);
+create index if not exists idx_company_profiles_last_updated on company_profiles(last_updated);
