@@ -1,0 +1,88 @@
+{
+  "categories": {
+    "ecommerce": [
+      "Amazon retail news ecommerce",
+      "Shopify DTC brand news",
+      "online marketplace trends",
+      { "q": "ecommerce funding acquisition", "domains": ["techcrunch.com", "retaildive.com"] },
+      "direct to consumer brand launch"
+    ],
+    "brickmortar": [
+      "Walmart Target Costco retail news",
+      "brick and mortar store openings closures 2025",
+      "retail real estate expansion",
+      { "q": "department store news", "domains": ["retaildive.com", "wsj.com"] },
+      "physical retail foot traffic"
+    ],
+    "fmcg": [
+      "CPG consumer packaged goods news",
+      "Procter Gamble Unilever Nestle update",
+      "FMCG brand launch innovation",
+      { "q": "consumer goods earnings revenue", "domains": ["foodnavigator.com", "consumergoods.com"] },
+      "private label grocery brand"
+    ],
+    "fashion": [
+      "fashion retail brand news",
+      "luxury fashion acquisition funding",
+      "fast fashion Zara H&M Shein news",
+      { "q": "apparel footwear brand earnings", "domains": ["businessoffashion.com", "retaildive.com"] },
+      "streetwear brand launch collab"
+    ],
+    "grocery": [
+      "grocery retail supermarket news",
+      "food delivery grocery ecommerce",
+      "Kroger Albertsons Aldi Lidl news",
+      { "q": "grocery private label inflation", "domains": ["supermarketnews.com", "progressivegrocer.com"] },
+      "meal kit subscription grocery trend"
+    ],
+    "electronics": [
+      "consumer electronics retail news",
+      "Best Buy electronics market trend",
+      "smart home devices launch",
+      { "q": "consumer tech gadget sales", "domains": ["theverge.com", "cnet.com"] },
+      "Apple Samsung electronics earnings retail"
+    ],
+    "ma": [
+      "retail brand acquisition merger 2025",
+      "consumer goods company buyout",
+      "private equity retail deal",
+      { "q": "retail M&A deal announcement", "domains": ["retaildive.com", "wsj.com", "reuters.com"] },
+      "brand acquisition DTC ecommerce deal"
+    ],
+    "financial": [
+      "retail company earnings revenue 2025",
+      "consumer brand IPO funding round",
+      "retail stock earnings report",
+      { "q": "retail financial results quarterly", "domains": ["wsj.com", "cnbc.com", "bloomberg.com"] },
+      "consumer goods company valuation funding"
+    ],
+    "consumer_trends": [
+      "consumer spending behavior trend 2025",
+      "Gen Z millennial shopping habits",
+      "sustainability conscious consumer",
+      { "q": "retail consumer trend report", "domains": ["mckinsey.com", "hbr.org", "forrester.com"] },
+      "social commerce TikTok shop trend"
+    ],
+    "supply_chain": [
+      "retail supply chain disruption news",
+      "logistics last mile delivery innovation",
+      "inventory management retail",
+      { "q": "supply chain tariff sourcing news", "domains": ["supplychaindive.com", "wsj.com"] },
+      "nearshoring reshoring manufacturing retail"
+    ],
+    "regulatory": [
+      "retail regulation FTC news 2025",
+      "consumer protection law ecommerce",
+      "tariff import retail impact",
+      { "q": "retail regulatory compliance news", "domains": ["wsj.com", "reuters.com", "politico.com"] },
+      "packaging sustainability regulation retail"
+    ],
+    "reports": [
+      "Circana NielsenIQ retail market report",
+      "McKinsey retail consumer report 2025",
+      "Euromonitor retail industry analysis",
+      { "q": "retail market research report", "domains": ["mckinsey.com", "deloitte.com", "pwc.com"] },
+      "emarketer retail ecommerce forecast"
+    ]
+  }
+}
