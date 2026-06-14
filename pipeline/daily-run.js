@@ -39,10 +39,13 @@ async function run() {
   }
   log(`  Total fetched: ${allRaw.length}`)
 
-  // Stage 2: Deduplicate
+  // Stage 2: Deduplicate (within-batch + against Supabase)
   log('Stage 2: Deduplicating...')
+  const seenUrls = new Set()
   const newArticles = []
   for (const article of allRaw) {
+    if (seenUrls.has(article.url)) continue
+    seenUrls.add(article.url)
     if (!(await articleExists(article.url))) {
       newArticles.push(article)
     }

@@ -56,10 +56,13 @@ export async function analyzeArticle(article, groqClient) {
   return parseAnalysisResponse(raw, article.signal_category)
 }
 
+const BATCH_SIZE = 5
+const BATCH_DELAY_MS = 30_000
+
 export async function analyzeArticlesBatch(articles, groqClient) {
   const results = []
-  for (let i = 0; i < articles.length; i += 10) {
-    const batch = articles.slice(i, i + 10)
+  for (let i = 0; i < articles.length; i += BATCH_SIZE) {
+    const batch = articles.slice(i, i + BATCH_SIZE)
     const settled = await Promise.allSettled(
       batch.map(a => analyzeArticle(a, groqClient))
     )
@@ -69,6 +72,9 @@ export async function analyzeArticlesBatch(articles, groqClient) {
       } else {
         console.error(`[analyzer] Failed "${batch[j].title}": ${settled[j].reason.message}`)
       }
+    }
+    if (i + BATCH_SIZE < articles.length) {
+      await new Promise(r => setTimeout(r, BATCH_DELAY_MS))
     }
   }
   return results
