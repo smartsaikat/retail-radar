@@ -1,18 +1,18 @@
 -- articles
-create table articles (
+create table if not exists articles (
   id uuid primary key default gen_random_uuid(),
   title text not null,
   url text not null unique,
   source text,
   published_at timestamptz,
   summary text,
-  sentiment float,
+  sentiment float check (sentiment >= -1.0 and sentiment <= 1.0),
   signal_category text,
   created_at timestamptz default now()
 );
 
 -- entities
-create table entities (
+create table if not exists entities (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   slug text not null unique,
@@ -23,15 +23,15 @@ create table entities (
 );
 
 -- article_entities (junction)
-create table article_entities (
+create table if not exists article_entities (
   article_id uuid references articles(id) on delete cascade,
   entity_id uuid references entities(id) on delete cascade,
   role text check (role in ('subject','mentioned','acquirer','target')),
-  primary key (article_id, entity_id)
+  primary key (article_id, entity_id, role)
 );
 
 -- market_maps
-create table market_maps (
+create table if not exists market_maps (
   id uuid primary key default gen_random_uuid(),
   category text not null unique,
   generated_at timestamptz default now(),
@@ -40,7 +40,7 @@ create table market_maps (
 );
 
 -- company_profiles
-create table company_profiles (
+create table if not exists company_profiles (
   entity_id uuid primary key references entities(id) on delete cascade,
   market_position text,
   key_products jsonb,
@@ -49,8 +49,20 @@ create table company_profiles (
 );
 
 -- indexes
-create index on articles(signal_category);
-create index on articles(created_at desc);
-create index on articles(published_at desc);
-create index on article_entities(entity_id);
-create index on article_entities(article_id);
+create index if not exists on articles(signal_category);
+create index if not exists on articles(created_at desc);
+create index if not exists on articles(published_at desc);
+create index if not exists on article_entities(entity_id);
+create index if not exists on article_entities(article_id);
+
+-- composite index for home page feed query (signal_category + recency)
+create index if not exists on articles(signal_category, published_at desc);
+
+-- entity name lookup (allows duplicates, so no unique constraint)
+create index if not exists on entities(name);
+
+-- freshness check index for market_maps
+create index if not exists on market_maps(generated_at desc);
+
+-- weekly refresh query index for company_profiles
+create index if not exists on company_profiles(last_updated);
