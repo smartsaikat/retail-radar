@@ -1,16 +1,21 @@
 import { createClient } from '@supabase/supabase-js'
 
+if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
+  throw new Error('Missing required env vars: SUPABASE_URL, SUPABASE_SERVICE_KEY')
+}
+
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_KEY
 )
 
 export async function articleExists(url) {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('articles')
     .select('id')
     .eq('url', url)
     .maybeSingle()
+  if (error) throw new Error(`articleExists: ${error.message}`)
   return !!data
 }
 
@@ -42,13 +47,16 @@ export async function insertArticleEntity(articleId, entityId, role) {
 }
 
 export async function upsertMarketMap(category, competitiveSnapshot, trendTimeline) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('market_maps')
     .upsert(
       { category, competitive_snapshot: competitiveSnapshot, trend_timeline: trendTimeline, generated_at: new Date().toISOString() },
       { onConflict: 'category' }
     )
+    .select()
+    .single()
   if (error) throw new Error(`upsertMarketMap: ${error.message}`)
+  return data
 }
 
 export async function getRecentArticlesByCategory(category, days = 90) {
@@ -64,10 +72,11 @@ export async function getRecentArticlesByCategory(category, days = 90) {
 }
 
 export async function getExistingTimeline(category) {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('market_maps')
     .select('trend_timeline')
     .eq('category', category)
     .maybeSingle()
+  if (error) throw new Error(`getExistingTimeline: ${error.message}`)
   return data?.trend_timeline ?? []
 }
