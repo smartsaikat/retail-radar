@@ -1,5 +1,13 @@
 {
   "name": "retail-radar",
   "private": true,
-  "workspaces": ["pipeline", "app"]
+  "workspaces": ["pipeline", "app"],
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "overrides": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  }
 }
